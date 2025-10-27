@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spicy Restaurant Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: rgb(224, 247, 126);
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+        header nav ul li a {
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        header .search input {
+            padding: 7px;
+            border-radius: 100px;
+            border: none;
+            width: 300px;
+            max-width: 100%;
+        }
+        .menu-title {
+          background-color:white;
+            font-size: 2em;
+            margin-top: 20px;
+        }
+        .menu-grid {
+          background-color:azure;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .menu-item img {
+            width:350px;
+            height:300px;
+            border-radius:10px; 
+        }
+        .item-name {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .price {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+   
+    <header>
+        <nav>
+            <ul>
+                <li><a href="home.html" target="_self">Home</a></li>
+                <li><a href="menu1.html" target="_self">Menu</a></li>
+                <li><a href="about.html" target="_self">About</a></li>
+                <li><a href="contact1.html" target="_self">Contact</a></li>
+                <li><a href="t1.html" target="_self">Book Your Order</a></li>
+                <li><a href="signup.html" target="_self">SignUp</a></li>
+            </ul>
+        </nav>
+        <div class="search">
+            <input type="text" placeholder="Search for item">
+        </div>
+    </header>
+
+    <div class="menu-title">MENU</div>
+
+    <div class="menu-grid">
+        <div class="menu-item">
+            <a href="pasta.html" style="text-decoration: none; color:black;"><h3><b>PASTA</b></h3></a>
+            <a href="i1.jpg"></a>
+            <img src="i1.jpg" alt="Pasta">
+            <p><b> Pasta</b></p>
+            <span class="price">$15.99</span>
+        </div>
+
+        <div class="menu-item">
+            <a href="biryani.html" style="text-decoration: none; color: black;"><h3><b>BIRYANI</b></h3></a>
+            <img src="i7.jpg" alt="Biryani">
+            <p>Delicious description of Biryani</p>
+            <span class="price">$40</span>
+        </div>
+
+        <div class="menu-item">
+            <a href="sandwich.html" style="text-decoration: none; color: black;"><h3><b>SANDWICH</b></h3></a>
+            <img src="i4.jpg" alt="Sandwich">
+            <p>Delicious description of Sandwich</p>
+            <span class="price">$20</span>
+        </div>
+
+        <div class="menu-item">
+            <a href="pizza.html" style="text-decoration: none; color: black;"><h3><b>PIZZA</b></h3></a>
+            <img src="i2.jpg" alt="Pizza">
+            <p>Delicious description of Pizza</p>
+            <span class="price">$19.99</span>
+        </div>
+
+        <div class="menu-item">
+            <a href="salad.html" style="text-decoration: none; color: black;"><h3><b>SALAD</b></h3></a>
+            <img src="i3.jpg" alt="Salad">
+            <p>Delicious description of Salad</p>
+            <span class="price">$15</span>
+        </div>
+
+        <div class="menu-item">
+            <a href="dessert.html" style="text-decoration: none; color: black;"><h3><b>DESSERTS</b></h3></a>
+            <img src="i5.jpg" alt="Desserts">
+            <p>Delicious description of Desserts</p>
+            <span class="price">$16</span>
+        </div>
+
+        <div class="menu-item">
+          <a href="roti.html" style="text-decoration: none; color:black;"><h3>ROTI</h3></a>
+          <img src="ro.jpg" alt="Roti">
+          <p>Delicious description of Roti</p>
+           <span class="price">$15</span> 
+        </div>
+
+        <div class="menu-item">
+          <a href="roti.html" style="text-decoration: none; color:black;"><h3>STARTERS</h3></a>
+          <img src="st.jpg" alt="Roti">
+          <p>Delicious description of Starters</p>
+           <span class="price">$45</span> 
+
+        </div>
+
+        <div class="menu-item">
+          <a href="roti.html" style="text-decoration: none; color:black;"><h3>RICE</h3></a>
+          <img src="rc.jpg" alt="Roti">
+          <p>Delicious description of Rice</p>
+           <span class="price">$28</span> 
+
+        </div>
+
+        <div class="menu-item">
+          <a href="roti.html" style="text-decoration: none; color:black;"><h3>FRIES</h3></a>
+          <img src="fr.jpg" alt="Roti">
+          <p>Delicious description of Fries</p>
+           <span class="price">$32</span> 
+
+        </div>
+
+        <div class="menu-item">
+          <a href="roti.html" style="text-decoration: none; color:black;"><h3>DUMPLINGS</h3></a>
+          <img src="du.jpg" alt="Roti">
+          <p>Delicious description of Dumplings</p>
+           <span class="price">$38</span>
+        </div>
+
+        <div class="menu-item">
+          <a href="roti.html" style="text-decoration: none; color:black;"><h3>SMOOTHIE</h3></a>
+          <img src="sm.jpg" alt="Roti">
+          <p>Delicious description of Smoothie</p>
+           <span class="price">$19</span> 
+        </div>
+
+        <div class="menu-item">
+          <a href="roti.html" style="text-decoration: none; color:black;"><h3>SPRING ROLLS</h3></a>
+          <img src="sr.jpg" alt="Roti">
+          <p>Delicious description of Spring Rolls</p>
+           <span class="price">$35</span> 
+
+        </div>
+
+        <div class="menu-item">
+          <a href="roti.html" style="text-decoration: none; color:black;"><h3>ROTI</h3></a>
+          <img src="ro.jpg" alt="Roti">
+          <p>Delicious description of Roti</p>
+           <span class="price">$15</span> 
+
+        </div>
+
+        <div class="menu-item">
+          <a href="roti.html" style="text-decoration: none; color:black;"><h3>FAST FOOD</h3></a>
+          <img src="fa.jpg" alt="Roti">
+          <p>Delicious description of Fast Food</p>
+           <span class="price">$40</span> 
+
+        </div>
+    </div>
+    <script>
+    
+    const searchInput = document.querySelector(".search input");
+    const menuItems = document.querySelectorAll(".menu-item");
+
+    
+    searchInput.addEventListener("input", function() {
+        const query = this.value.toLowerCase();
+        let anyVisible = false;
+
+        menuItems.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            if (text.includes(query)) {
+                item.style.display = "block"; 
+                anyVisible = true;
+            } else {
+                item.style.display = "none"; 
+            }
+        });
+
+        
+        if (!anyVisible) {
+            console.log("No items found.");
+        }
+    });
+</script>
+
+</body>
+</html>
+

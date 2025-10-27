@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Address</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #c0ee98;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      box-sizing: border-box;
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-container label {
+      display: block;
+      margin-top: 10px;
+    }
+    .form-container input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    .form-container button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #28c8d8;
+      border: none;
+      color: white;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .form-container button:hover {
+      background-color: #20b0be;
+    }
+  </style>
+</head>
+<body>
+
+  <form class="form-container" action="p11.html" method="GET">
+    <h2>Address</h2>
+    <label for="houseNumber">House/Building Number</label>
+    <input type="text" id="houseNumber" name="houseNumber" required>
+
+    <label for="street">Street Address</label>
+    <input type="text" id="street" name="street" required>
+
+    <label for="city">City</label>
+    <input type="text" id="city" name="city" required>
+
+    <label for="state">State</label>
+    <input type="text" id="state" name="state" required>
+
+    <label for="zip">Pin Code</label>
+    <input type="text" id="zip" name="zip" required>
+
+    <label for="country">Country</label>
+    <input type="text" id="country" name="country" required>
+
+    <button type="submit">Pay</button>
+  </form>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input[type="text"],
+    input[type="month"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 4px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .payment-options input {
+      margin-right: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: green;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .card-details, .upi-section {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="payment-container">
+  <h2>Payment Options</h2>
+  <form id="paymentForm">
+    <div class="payment-options">
+      <label><input type="radio" name="payment" value="cod" onclick="toggleSections()"> Cash on Delivery</label>
+      <label><input type="radio" name="payment" value="credit" onclick="toggleSections()"> Credit Card</label>
+      <label><input type="radio" name="payment" value="debit" onclick="toggleSections()"> Debit Card</label>
+      <label><input type="radio" name="payment" value="phonepe" onclick="toggleSections()"> PhonePe</label>
+      <label><input type="radio" name="payment" value="gpay" onclick="toggleSections()"> GPay</label>
+    </div>
+
+    <div class="card-details" id="card-details">
+      <label>Cardholder Name</label>
+      <input type="text" name="cardholder" placeholder="Enter Cardholder name">
+
+      <label>Card Number</label>
+      <input type="text" name="cardnumber" maxlength="16" placeholder="Enter Cardholder number">
+
+      <label>Amount</label>
+      <input type="text" name="cvv" placeholder="enter amount" >
+    </div>
+
+    <div class="upi-section" id="upi-section">
+      <label>Enter your UPI ID</label>
+      <input type="text" name="upi" placeholder="example@upi">
+    </div>
+
+    <button type="submit">Confirm Payment</button>
+  </form>
+</div>
+
+<script>
+  function toggleSections() {
+    const selected = document.querySelector('input[name="payment"]:checked');
+    const cardDetails = document.getElementById("card-details");
+    const upiSection = document.getElementById("upi-section");
+
+    cardDetails.style.display = "none";
+    upiSection.style.display = "none";
+
+    if (!selected) return;
+
+    if (selected.value === "credit" || selected.value === "debit") {
+      cardDetails.style.display = "block";
+    } else if (selected.value === "phonepe" || selected.value === "gpay") {
+      upiSection.style.display = "block";
+    }
+  }
+
+  document.getElementById("paymentForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const selected = document.querySelector('input[name="payment"]:checked');
+
+    if (!selected) {
+      alert("Please select a payment method.");
+      return;
+    }
+
+    const method = selected.value;
+
+    if (method === "credit" || method === "debit") {
+      const name = document.querySelector('input[name="cardholder"]').value.trim();
+      const number = document.querySelector('input[name="cardnumber"]').value.trim();
+      const cvv = document.querySelector('input[name="cvv"]').value.trim();
+
+      if (name === "" || number === "" || cvv === "") {
+        alert("Please fill all card details.");
+        return;
+      }
+
+      if (isNaN(number) || number.length !== 8) {
+        alert("Card number must be exactly 8 digits and contain only numbers.");
+        return;
+      }
+
+      showSuccess("ORDER PLACED SUCCESSFULLY!", method);
+    } else if (method === "phonepe" || method === "gpay") {
+      const upi = document.querySelector('input[name="upi"]').value.trim();
+      if (upi === "") {
+        alert("Please enter your UPI ID.");
+        return;
+      }
+
+      showSuccess("ORDER PLACED SUCCESSFULLY!", method);
+    } else if (method === "cod") {
+      showSuccess("Order Placed Successfully!", "Cash on Delivery");
+    }
+  });
+
+  function showSuccess(message, method) {
+    document.body.innerHTML = `
+      <div style="text-align: center; font-family: Arial; margin-top: 100px;">
+        <h2 style="color: green;">${message}</h2>
+        <p>Payment Method: <strong>${method.toUpperCase()}</strong></p>
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>

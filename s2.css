@@ -1,0 +1,32 @@
+body{
+    font-family:Arial,sans-serif;
+    background-color: #93e8f3;
+}
+nav {
+    background-color: rgb(238, 52, 207);
+    padding: 20px;
+  }
+  
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+  }
+  nav input {
+    padding: 5px;
+  }
+  
+  nav button {
+    padding: 5px 10px;
+    background-color: white;
+    border: none;
+    color: orange;
+  }
+h2{
+    color:rgb(223, 10, 10);
+    font-size:20px;
+}
+p{
+    margin-bottom:10px;
+    line-height:1.5;
+}

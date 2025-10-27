@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact Us - Spicy Restaurant</title>
+<link rel="stylesheet" href="s7.css" />
+</head>
+<body>
+
+<header>
+  <h1>Spicy Restaurant</h1>
+  <nav>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="menu1.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact1.html">Contact</a></li>
+      <li><a href="t1.html">Book Your Order</a></li>
+      <li><a href="signup.html">SignUp</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="contact-section">
+  <div class="contact-info">
+    <h2>Contact</h2>
+    <p><img src="l.jpg" alt="Location icon" width="25" height="25" style="vertical-align: middle; margin-right: 5px;" />Abbaspur, District Poonch, Azad Kashmir</p>
+    <p><img src="e.jpg" alt="email" width="25" height="25" style="vertical-align:middle; margin-right:5px;" />Email: maduwebtech@gmail.com</p>
+    <p><img src="ph.jpg" alt="phone" width="25" height="25" style="vertical-align: middle; margin-right:5px;" />+912122121212</p>
+  </div>
+
+  <div class="contact-form">
+    <h2>Get in Touch</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <textarea id="message" placeholder="Type Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="statusMessage" style="color: green; margin-top: 10px;"></p>
+  </div>
+</section>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const statusMsg = document.getElementById('statusMessage');
+    statusMsg.textContent = '';
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email || !message) {
+      statusMsg.style.color = 'red';
+      statusMsg.textContent = 'Please fill in all fields.';
+      return;
+    }
+
+    try {
+      const response = await fetch('/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        statusMsg.style.color = 'green';
+        statusMsg.textContent = result.message;
+
+        // Clear form
+        this.reset();
+      } else {
+        statusMsg.style.color = 'red';
+        statusMsg.textContent = 'Failed to send message.';
+      }
+    } catch (err) {
+      statusMsg.style.color = 'red';
+      statusMsg.textContent = 'Error sending message.';
+    }
+  });
+</script>
+
+</body>
+</html>

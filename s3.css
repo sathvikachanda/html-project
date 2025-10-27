@@ -1,0 +1,52 @@
+body {
+  font-family: Arial;
+  background-color: #f38c94;
+  margin: 0;
+  padding: 0;
+}
+a {
+  display: inline-block;
+  margin: 10px;
+  text-decoration: none;
+  color: blue;
+  font-weight: bold;
+}
+nav {
+  background-color: rgb(158, 197, 248);
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+
+nav input {
+  padding: 5px;
+}
+
+nav button {
+  padding: 5px 10px;
+  background-color: white;
+  color: orange;
+  border: none;
+}
+
+.contact {
+  text-align: center;
+  padding: 20px;
+}
+
+.contact h2 {
+  font-size: 24px;
+  color: #333;
+}
+
+
+.contact p {
+  font-size: 16px;
+  color: #555;
+}
+

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <body>
+        <style>
+            .gallery
+            {
+                display:grid;
+                grid-template-rows: repeat(4,auto);
+                gap:25px;
+            }
+            body{
+                font-family:arial;
+                background-color: lightskyblue;
+            }
+            header{
+                background-color: lightsteelblue;
+                padding: 10px;
+                display:flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            header nav ul{
+                list-style: none;
+                display:flex;
+                gap: 30px;
+            }
+            header .search input{
+                padding:7px;
+                border-radius: 100px;
+                border:none;
+                width:500px;
+            }
+            header nav ul li a{
+                color:black;
+                text-decoration: none;
+                font-weight:bold;
+            }
+            .row{
+                display: flex;
+                justify-content: center;
+                gap:20px;
+            }
+            
+            figure{
+                text-align:center;
+            }
+            img {
+                width:250px;
+                height:250px;
+                border-radius:10px;
+            }
+
+
+        </style>
+</head>
+<header>
+    <nav>
+        <ul>
+            <li><a href="home.html" target="self">Home</a></li>
+            <li><a href="menu1.html" target="self">Menu</a></li>
+            <li><a href="about.html" target="self">About</a></li>
+            <li><a href="contact1.html" target="self">Contact</a></li>
+            <li><a href="t1.html"target="self">Book Your Order</a></li>
+            <li><a href="signup.html"target="self">SignUp</a></li>
+        </ul>
+        </nav>
+        <div class="search">
+            <input type="text" placeholder="Search  for item">
+        </div>
+</header>
+<div class="gallery">
+    <div class="row">
+        <figure>
+            <img src="m.jpg" alt="image1" >
+            <a href="pasta.html"
+            style="text-decoration: none;color:black;">
+            <h2> Mushroom Pasta</h2></a>
+            <p>price120/-</p>
+            <a href="t1.html">
+            <button>BUY</button>
+            </a>
+        </figure>
+        <figure>
+            <img src="h.jpg" alt="image2" width="200" height="150">
+            <h2>Homemade Tomato Sauce Pasta</h2>
+            <p>price180/-</p>
+            <a href="t1.html">
+            <button>BUY</button>
+            </a>
+        </figure>
+        <figure>
+            <img src="t.jpg" alt="image2" width="200" height="150">
+            <h2>Tomato Mushroom Sauce Pasta</h2>
+            <p>price185/-</p>
+            <a href="t1.html">
+            <button>BUY</button>
+            </a>
+        </figure>
+        <figure>
+            <img src="m1.jpg" alt="image2" width="200" height="150">
+            <h2>Masala Pasta</h2>
+            <p>price175/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+    </div>
+    <div class="row">
+        <figure>
+            <img src="r.jpg" alt="image2" width="200" height="150">
+            <h2>Red Sauce Pasta</h2>
+            <p>price185/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="w.jpg" alt="image2" width="200" height="150">
+            <h2>White Sauce Pasta</h2>
+            <p>price165/-</p>
+           <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="c.jpg" alt="image2" width="200" height="150">
+            <h2>Macaroni Pasta</h2>
+            <p>price195/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="g.jpg" alt="image2" width="200" height="150">
+            <h2>Garlic Butter Pasta</h2>
+            <p>price155/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+</div>
+<script>
+    
+    const searchInput = document.querySelector(".search input");
+    const figures = document.querySelectorAll("figure");
+
+    
+    searchInput.addEventListener("input", function() {
+        const query = this.value.toLowerCase(); 
+        figures.forEach(figure => {
+            const itemName = figure.querySelector("h2").textContent.toLowerCase(); 
+            if (itemName.includes(query)) {
+                figure.style.display = "block"; 
+            } else {
+                figure.style.display = "none"; 
+            }
+        });
+    });
+</script>
+
+
+</body>
+</html>

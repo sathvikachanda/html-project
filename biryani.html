@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <body>
+        <style>
+            .gallery
+            {
+                display:grid;
+                grid-template-rows: repeat(4,auto);
+                gap:25px;
+            }
+            body{
+                font-family:arial;
+                background-color: rgb(225, 248, 93);
+            }
+            header{
+                background-color: rgb(248, 198, 105);
+                padding: 10px;
+                display:flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            header nav ul{
+                list-style: none;
+                display:flex;
+                gap: 30px;
+            }
+            header .search input{
+                padding:7px;
+                border-radius: 100px;
+                border:none;
+                width:500px;
+            }
+            header nav ul li a{
+                color:black;
+                text-decoration: none;
+                font-weight:bold;
+            }
+            .row{
+                display: flex;
+                justify-content: center;
+                gap:20px;
+            }
+            
+            figure{
+                text-align:center;
+            }
+            img {
+                width:250px;
+                height:250px;
+                border-radius:10px;
+            }
+
+
+        </style>
+</head>
+<header>
+    <nav>
+        <ul>
+            <li><a href="home.html" target="self">Home</a></li>
+            <li><a href="menu1.html" target="self">Menu</a></li>
+            <li><a href="about.html" target="self">About</a></li>
+            <li><a href="contact1.html" target="self">Contact</a></li>
+            <li><a href="t1.html"target="self">Book Your Order</a></li>
+            <li><a href="up.html"target="self">SignUp</a></li>
+        </ul>
+        </nav>
+        <div class="search">
+            <input type="text" placeholder="Search  for item">
+        </div>
+</header>
+<div class="gallery">
+    <div class="row">
+        <figure>
+            <img src="p1.jpg" alt="image1" >
+            <a href="pasta.html"
+            style="text-decoration: none;color:black;">
+            <h2> Paneer Biryani</h2></a>
+            <p>price250/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="h1.jpg" alt="image2" width="200" height="150">
+            <h2>Hyderabadi Biryani</h2>
+            <p>price280/-</p>
+          <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="d.jpg" alt="image2" width="200" height="150">
+            <h2>Dum Biryani</h2>
+            <p>price185/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="p.jpg" alt="image2" width="200" height="150">
+            <h2>Paradise Biryani</h2>
+            <p>price375/-</p>
+           <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+    </div>
+    <div class="row">
+        <figure>
+            <img src="m2.jpg" alt="image2" width="200" height="150">
+            <h2>Mutton Biryani</h2>
+            <p>price385/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="m3.jpg" alt="image2" width="200" height="150">
+            <h2>Mushroom Biryani</h2>
+            <p>price265/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="g1.jpg" alt="image2" width="200" height="150">
+            <h2>Goan Fish Biryani</h2>
+            <p>price495/-</p>
+           <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="k.jpg" alt="image2" width="200" height="150">
+            <h2>King Fish Biryani</h2>
+            <p>price355/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+</div>
+<script>
+    // Select the search input field
+    const searchInput = document.querySelector(".search input");
+
+    // Select all the figure elements inside the gallery
+    const figures = document.querySelectorAll(".gallery figure");
+
+    // Listen for input events on the search bar
+    searchInput.addEventListener("input", function() {
+        const searchText = this.value.toLowerCase(); // Get the input text and convert to lowercase
+
+        figures.forEach(figure => {
+            // Get the item name inside each figure (h2 tag)
+            const itemName = figure.querySelector("h2").textContent.toLowerCase();
+
+            // Show or hide the figure based on the search match
+            if (itemName.includes(searchText)) {
+                figure.style.display = "block"; // Show matching item
+            } else {
+                figure.style.display = "none"; // Hide non-matching item
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

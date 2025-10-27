@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <body>
+        <style>
+            .gallery
+            {
+                display:grid;
+                grid-template-rows: repeat(4,auto);
+                gap:25px;
+            }
+            body{
+                font-family:arial;
+                background-color: rgb(250, 127, 105);
+            }
+            header{
+                background-color: rgb(99, 89, 247);
+                padding: 10px;
+                display:flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            header nav ul{
+                list-style: none;
+                display:flex;
+                gap: 30px;
+            }
+            header .search input{
+                padding:7px;
+                border-radius: 100px;
+                border:none;
+                width:500px;
+            }
+            header nav ul li a{
+                color:black;
+                text-decoration: none;
+                font-weight:bold;
+            }
+            .row{
+                display: flex;
+                justify-content: center;
+                gap:20px;
+            }
+            
+            figure{
+                text-align:center;
+            }
+            img {
+                width:250px;
+                height:250px;
+                border-radius:10px;
+            }
+
+
+        </style>
+</head>
+<header>
+    <nav>
+        <ul>
+            <li><a href="home.html" target="self">Home</a></li>
+            <li><a href="menu1.html" target="self">Menu</a></li>
+            <li><a href="about.html" target="self">About</a></li>
+            <li><a href="contact1.html" target="self">Contact</a></li>
+            <li><a href="t1.html"target="self">Book Your Order</a></li>
+            <li><a href="up.html"target="self">SignUp</a></li>
+        </ul>
+        </nav>
+        <div class="search">
+            <input type="text" placeholder="Search  for item">
+        </div>
+</header>
+<div class="gallery">
+    <div class="row">
+        <figure>
+            <img src="g3.jpg" alt="image1" >
+            <a href="salad.html"
+            style="text-decoration: none;color:black;">
+            <h2> Greek Salad</h2></a>
+            <p>price120/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="ccc1.jpg" alt="image2" width="200" height="150">
+            <h2>Caprese Salad</h2>
+            <p>price180/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="bb.jpg" alt="image2" width="200" height="150">
+            <h2>Cobb Salad</h2>
+            <p>price185/-</p>
+           <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="w1.jpg" alt="image2" width="200" height="150">
+            <h2>Waldrof Salad</h2>
+            <p>price175/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+    </div>
+    <div class="row">
+        <figure>
+            <img src="n1.jpg" alt="image2" width="200" height="150">
+            <h2>Nicoise Salad</h2>
+            <p>price185/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="m4.jpg" alt="image2" width="200" height="150">
+            <h2>Macaroni Salad</h2>
+            <p>price165/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="l1.jpg" alt="image2" width="200" height="150">
+            <h2>Coleslaw Salad</h2>
+            <p>price195/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+        <figure>
+            <img src="r1.jpg" alt="image2" width="200" height="150">
+            <h2>Caesar Salad</h2>
+            <p>price155/-</p>
+            <a href="t1.html"> <button>BUY</button></a>
+        </figure>
+</div>
+<script>
+  
+  const searchInput = document.querySelector('.search input');
+
+  
+  const saladItems = document.querySelectorAll('.gallery figure');
+
+  
+  searchInput.addEventListener('input', () => {
+    const searchTerm = searchInput.value.toLowerCase();
+    let hasVisible = false;
+
+    saladItems.forEach(item => {
+      const itemName = item.querySelector('h2').textContent.toLowerCase();
+
+      if (itemName.includes(searchTerm)) {
+        item.style.display = 'block';
+        hasVisible = true;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    
+    if (!hasVisible) {
+      if (!document.querySelector('.no-results')) {
+        const message = document.createElement('p');
+        message.textContent = 'No items found.';
+        message.className = 'no-results';
+        document.querySelector('.gallery').appendChild(message);
+      }
+    } else {
+      const noResults = document.querySelector('.no-results');
+      if (noResults) {
+        noResults.remove();
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

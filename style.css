@@ -1,0 +1,44 @@
+body {
+  background-color: lightgray;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+nav {
+  background-color: darkblue;
+  color: white;
+  padding: 10px;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+form {
+  background-color: white;
+  padding: 20px;
+  margin: 80px auto;
+  width: 300px;
+  border: 1px solid #ccc;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="time"] {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+}
+
+input[type="submit"] {
+  padding: 10px;
+  background-color: green;
+  color: white;
+  border: none;
+  width: 100%;
+  margin-top: 10px;
+}
